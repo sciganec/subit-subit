@@ -12,6 +12,7 @@
 Універсальна архітектура: **SUBIT-ECOSYSTEM v0.1.0** (каталог 64 модулів, SCR-контракти) ([`spec/SUBIT_ECOSYSTEM/`](spec/SUBIT_ECOSYSTEM/))
 Генеративна морфологія: **SUBIT-SHELL v1.0** (10 специфікацій морфогенезу мушель) ([`spec/SUBIT_ECOSYSTEM/SUBIT_SHELL/`](spec/SUBIT_ECOSYSTEM/SUBIT_SHELL/))
 Онтологічний каркас: **TETRAKSIS v0.2** ([`spec/subit_tetraksis/`](spec/subit_tetraksis/))
+Геометрія розшарувань: **SUBIT-HOPF v0.2** (S¹ → S³ → S², ΔZ₄-калібрування, голономія · [`spec/subit_hopf/`](spec/subit_hopf/), інтегровано у [`subit_v6.14.5/`](spec/subit_infinity_spec_v6/subit_v6.14.5/))
 
 ---
 

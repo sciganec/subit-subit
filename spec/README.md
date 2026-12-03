@@ -40,6 +40,7 @@
 | **[subit_v6.14.2/](subit_infinity_spec_v6/subit_v6.14.2/)** | **ALT-8**: структура $GL_3(\mathbb{Z}_4)$ (86016, розщеплення, 17 циклових типів, Q-ALT2 закрито); **ALT-9**: 36 класів бісимуляції $S5+N$ як добуток $3\times 4\times 3$ (Q-ALT3 закрито) | [`subit_v6.14.2.md`](subit_infinity_spec_v6/subit_v6.14.2/subit_v6.14.2.md), `verify_alt8_alt9.py` |
 | **[subit_v6.14.3/](subit_infinity_spec_v6/subit_v6.14.3/)** | **ALT-10**: гібридна логіка на $\mathbb{F}$ (номінали $\leftrightarrow$ координатні атоми, Q-ALT4 закрито); **ALT-11**: динамічний контекст $M_k^b$ та комутація з $@$ (Q-ALT5 закрито) | [`subit_v6.14.3.md`](subit_infinity_spec_v6/subit_v6.14.3/subit_v6.14.3.md), `verify_alt10_alt11.py` |
 | **[subit_v6.14.4/](subit_infinity_spec_v6/subit_v6.14.4/)** | **ALT-12**: епістемічна рамка 4 агентів, точні формули розподіленого $D$ та загального знання $C$ (Q-ALT7 закрито; RC CANDIDATE PREPARATION) | [`subit_v6.14.4.md`](subit_infinity_spec_v6/subit_v6.14.4/subit_v6.14.4.md), `verify_alt12.py` |
+| **[subit_v6.14.5/](subit_infinity_spec_v6/subit_v6.14.5/)** | **HOPF-1..3**: інтеграція **SUBIT-HOPF v0.2** ($S^1 \to S^3 \to S^2$, $\Delta\mathbb{Z}_4$-еквівалентність, зв'язність Панчаратнама-Вілсона `HF-Q04`, 4096 матриць $\Delta\mathbb{Z}_4$, пілот `SUBIT-CHESS`) | [`subit_v6.14.5.md`](subit_infinity_spec_v6/subit_v6.14.5/subit_v6.14.5.md), `verify_hopf.py` |
 
 ---
 
