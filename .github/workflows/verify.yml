@@ -1,0 +1,63 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Kircher tests
+        run: bash apps/subit_kircher/run_tests.sh
+
+      - name: HOPF verification (v6.14.5)
+        run: python3 spec/subit_infinity_spec_v6/subit_v6.14.5/verify_hopf.py
+
+      - name: Verify scripts (fast)
+        run: |
+          set -euo pipefail
+          for f in \
+            spec/subit_alt/subit_alt_v0.1/subit_alt1_v0.1/verify_alt1.py \
+            spec/subit_alt/subit_alt_v0.1/subit_alt2_v0.1-2/verify_alt2b.py \
+            spec/subit_alt/subit_alt_v0.3/verify_alt_u.py \
+            spec/subit_infinity_spec_v6/subit_v6.14.1/verify_alt7_affine.py \
+            spec/subit_infinity_spec_v6/subit_v6.14.2/verify_alt8_alt9.py \
+            spec/subit_infinity_spec_v6/subit_v6.14.3/verify_alt10_alt11.py \
+            spec/subit_infinity_spec_v6/subit_v6.14.4/verify_alt12.py; do
+            echo "== $f"
+            python3 "$f"
+          done
+
+      - name: Verify ALT2 (slow, about 3.5 min)
+        run: python3 spec/subit_alt/subit_alt_v0.1/subit_alt2_v0.1-2/verify_alt2.py
+
+      - name: Check SHA256SUMS
+        run: |
+          set -euo pipefail
+          for d in \
+            spec/subit_infinity_spec_v6/subit_v6.13.37-39 \
+            spec/subit_infinity_spec_v6/subit_v6.14.0 \
+            spec/subit_infinity_spec_v6/subit_v6.14.1 \
+            spec/subit_infinity_spec_v6/subit_v6.14.2 \
+            spec/subit_infinity_spec_v6/subit_v6.14.3 \
+            spec/subit_infinity_spec_v6/subit_v6.14.4 \
+            spec/subit_infinity_spec_v6/subit_v6.14.5; do
+            echo "== $d"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+          done

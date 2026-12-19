@@ -1,0 +1,5 @@
+# Сторонні залежності для скриптів перевірки subit-subit.
+# Python 3.12
+numpy
+# Використовується лише apps/subit_kircher/browser_check.py (перевірка HTML у браузері).
+playwright

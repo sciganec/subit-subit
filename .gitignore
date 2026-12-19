@@ -33,3 +33,6 @@ outputs/
 !spec/subit_infinity_spec_v6/subit_v6.14.3/verify_alt10_alt11.log
 # SHA256SUMS of v6.14.4 covers this log
 !spec/subit_infinity_spec_v6/subit_v6.14.4/verify_alt12.log
+
+# SHA256SUMS of v6.14.5 covers this log
+!spec/subit_infinity_spec_v6/subit_v6.14.5/verify_hopf.log
