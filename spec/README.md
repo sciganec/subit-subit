@@ -155,5 +155,17 @@ SUBIT-WARP v0.4 — формальна модель деревоподібних
 | `subit_infinity_spec_v6/subit_v6.14.2/` | v6.14.2 (Draft / ALT-8 GL3(Z4), ALT-9 Bisimulation) | Nov 2026 |
 | `subit_infinity_spec_v6/subit_v6.14.3/` | v6.14.3 (Draft / ALT-10 Hybrid, ALT-11 Monster Commutation) | Nov 2026 |
 | `subit_infinity_spec_v6/subit_v6.14.4/` | **v6.14.4 (RC CANDIDATE / ALT-12 Epistemic Frame)** | Nov 2026 |
+| `subit_infinity_spec_v6/subit_v6.14.5/` | **v6.14.5 (INTEGRATED DRAFT / SUBIT-HOPF v0.2)** | Dec 2026 |
 
 Принцип: **незворотність**. Жодна версія не вилучається.
+
+---
+
+## Примітка про дублікати
+
+Точні дублікати (однаковий SHA-256) прибрані, щоб не тримати копії двічі:
+- `subit_infinity_spec_v6/subit_v6.13.30-36/subit_v6.13.31_rust.tar.gz` — копія залишилась у [`subit_infinity_spec_v6/subit_v6.13.37-39/`](subit_infinity_spec_v6/subit_v6.13.37-39/);
+- `subit_infinity_spec_v6/subit_v6.13.0-9/subit_v6.13.3.2_stable.md` — дубль `subit_v6.13.3.0_stable.md` у тій самій теці;
+- `subit_infinity_spec_v6/subit_v6.10/SUBIT_v6.10.10.txt` — дубль `SUBIT_v6.10.10.md` у тій самій теці.
+
+`subit_v6.13.37_review.md` і `subit_v6.13.38_review.md` також мають однаковий вміст, але обидва залишені: на них є посилання і вони входять до `SHA256SUMS`.
