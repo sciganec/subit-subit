@@ -1,0 +1,38 @@
+test_delta_z4_equivariant_linear_maps (test_canonical_connection.TestCanonicalConnection.test_delta_z4_equivariant_linear_maps)
+Count Delta Z_4-equivariant 3x3 matrices over Z_4 and verify induced fiber shift. ... ok
+test_pancharatnam_gauge_invariance (test_canonical_connection.TestCanonicalConnection.test_pancharatnam_gauge_invariance)
+Closed-loop holonomy is strictly invariant under arbitrary Delta Z_4 lifts. ... ok
+test_pancharatnam_nontrivial_curvature (test_canonical_connection.TestCanonicalConnection.test_pancharatnam_nontrivial_curvature)
+Verify that elementary (w, d) plaquettes acquire nontrivial curvature. ... ok
+test_chess_holonomy_distinguishes_trajectories (test_chess_holonomy_pilot.TestChessHolonomyPilot.test_chess_holonomy_distinguishes_trajectories) ... ok
+test_hf001_64_states (test_hopf_v02.TestSubitHopfV02.test_hf001_64_states)
+HF-001: Generation of all 64 SUBIT states. ... ok
+test_hf002_unique_embedded_points (test_hopf_v02.TestSubitHopfV02.test_hf002_unique_embedded_points)
+HF-002: Uniqueness of all 64 embedded points in S^3. ... ok
+test_hf003_unit_norm_s3 (test_hopf_v02.TestSubitHopfV02.test_hf003_unit_norm_s3)
+HF-003: Unit norm of every S^3 point. ... ok
+test_hf004_correct_hopf_projection (test_hopf_v02.TestSubitHopfV02.test_hf004_correct_hopf_projection)
+HF-004: Correct Hopf projection (numerical vs closed-form analytic). ... ok
+test_hf005_unit_norm_s2 (test_hopf_v02.TestSubitHopfV02.test_hf005_unit_norm_s2)
+HF-005: Unit norm of every projected S^2 point. ... ok
+test_hf006_hf007_quotient_16_classes_of_4 (test_hopf_v02.TestSubitHopfV02.test_hf006_hf007_quotient_16_classes_of_4)
+HF-006 & HF-007: Exactly 16 distinct projected configurations, 4 per class. ... ok
+test_hf008_delta_z4_invariance (test_hopf_v02.TestSubitHopfV02.test_hf008_delta_z4_invariance)
+HF-008: Invariance under all four Delta Z_4 transformations. ... ok
+test_hf009_gray_coordinate_mapping (test_hopf_v02.TestSubitHopfV02.test_hf009_gray_coordinate_mapping)
+HF-009: Correct Gray coordinate mapping and Lee==Hamming isometry. ... ok
+test_hf010_cyclic_transformation_composition (test_hopf_v02.TestSubitHopfV02.test_hf010_cyclic_transformation_composition)
+HF-010: Correct cyclic transformation composition T_k(T_j(s)) = T_{(k+j)%4}(s). ... ok
+test_hf011_hf012_hf013_discrete_connection_and_holonomy (test_hopf_v02.TestSubitHopfV02.test_hf011_hf012_hf013_discrete_connection_and_holonomy)
+HF-011, HF-012, HF-013: Path orientation, inverse reverse edges, and holonomy. ... ok
+test_hf014_alternative_embeddings_comparison (test_hopf_v02.TestSubitHopfV02.test_hf014_alternative_embeddings_comparison)
+HF-014: Numerical comparison of alternative embeddings. ... ok
+test_hf015_continuous_fiber_reconstruction (test_hopf_v02.TestSubitHopfV02.test_hf015_continuous_fiber_reconstruction)
+HF-015: Numerical investigation of continuous fiber reconstruction. ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.018s
+
+OK
+
+SUMMARY: ran=16, failures=0, errors=0
