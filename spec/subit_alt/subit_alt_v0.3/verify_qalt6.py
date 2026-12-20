@@ -102,6 +102,20 @@ def main():
         row = [str(classes(atoms, mods)) for _, mods in mod_sets]
         print(f"| {aname} | " + " | ".join(row) + " |")
 
+    # Уточнення: вплив X залежить від наявності атома по осі n (X зсуває саме n).
+    print("\nВплив X для всіх підмножин атомів {w=0, e=0, n=0}:")
+    print("| Атоми | S5+N | S5+X+N |")
+    print("| :-- | --: | --: |")
+    names = ["w=0", "e=0", "n=0"]
+    from itertools import combinations
+    for r in range(4):
+        for combo in combinations(range(3), r):
+            atoms = [A(i, 0) for i in combo]
+            label = "{" + ",".join(names[i] for i in combo) + "}" if combo else "немає"
+            a = classes(atoms, ["w", "e", "n", "N"])
+            b = classes(atoms, ["w", "e", "n", "X", "N"])
+            print(f"| {label} | {a} | {b} |")
+
     print("\nQ-ALT6: перший крок перевірено; повна аксіоматизація лишається ВІДКРИТОЮ.")
     return 0 if ok else 1
 
