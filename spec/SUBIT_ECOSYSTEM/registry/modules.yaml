@@ -1,0 +1,454 @@
+# SUBIT-ECOSYSTEM: робочий реєстр 64 модулів (Q-001, Q-002, Q-004)
+# Джерело: 01_SUBIT_ECOSYSTEM_UNIVERSAL_MASTER_SPECIFICATION_v0.1.0.md
+# Статус: CANONICAL-CANDIDATE; звірка з 03_..._CONTRACT_REGISTRY ще не завершена (див. ERRATA_ECOSYSTEM_v0.1.0.md).
+version: 0.1.0
+source: 01_SUBIT_ECOSYSTEM_UNIVERSAL_MASTER_SPECIFICATION_v0.1.0.md
+modules:
+- id: M01
+  name: "SUBIT-ONTOLOGY"
+  code: "101010"
+  who: ME
+  where: EAST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Фундаментальна онтологія SUBIT."
+- id: M02
+  name: "SUBIT-EPISTEMOLOGY"
+  code: "101011"
+  who: ME
+  where: EAST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Теорія пізнання."
+- id: M03
+  name: "SUBIT-PHENOMENOLOGY"
+  code: "101001"
+  who: ME
+  where: EAST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Феноменологія досвіду."
+- id: M04
+  name: "SUBIT-SELF-REFERENCE"
+  code: "101000"
+  who: ME
+  where: EAST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Самореференція та самоспостереження."
+- id: M05
+  name: "SUBIT-I-CHING"
+  code: "101110"
+  who: ME
+  where: SOUTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Формалізація І-Цзин."
+- id: M06
+  name: "SUBIT-JUNG"
+  code: "101111"
+  who: ME
+  where: SOUTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Аналітична психологія."
+- id: M07
+  name: "SUBIT-PEIRCE"
+  code: "101101"
+  who: ME
+  where: SOUTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Семіотика Чарльза Пірса."
+- id: M08
+  name: "SUBIT-COGNITION"
+  code: "101100"
+  who: ME
+  where: SOUTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Когнітивна архітектура."
+- id: M09
+  name: "SUBIT-LOGIC"
+  code: "100110"
+  who: ME
+  where: WEST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Фундаментальна логіка."
+- id: M10
+  name: "SUBIT-MATHEMATICS"
+  code: "100111"
+  who: ME
+  where: WEST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Загальна математична архітектура SUBIT."
+- id: M11
+  name: "SUBIT-INFORMATION"
+  code: "100101"
+  who: ME
+  where: WEST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Теорія інформації."
+- id: M12
+  name: "SUBIT-CYBERNETICS"
+  code: "100100"
+  who: ME
+  where: WEST
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Кібернетика."
+- id: M13
+  name: "SUBIT-TIME"
+  code: "100010"
+  who: ME
+  where: NORTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Філософія та математика часу."
+- id: M14
+  name: "SUBIT-QUANTUM-FOUNDATIONS"
+  code: "100011"
+  who: ME
+  where: NORTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Основи квантової теорії."
+- id: M15
+  name: "SUBIT-QUANTUM-CALCULUS"
+  code: "100001"
+  who: ME
+  where: NORTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Квантове числення."
+- id: M16
+  name: "SUBIT-META-MATHEMATICS"
+  code: "100000"
+  who: ME
+  where: NORTH
+  registry_status: CANONICAL-CANDIDATE
+  summary: "Метаматематика."
+- id: M17
+  name: "SUBIT-SYSTEMS"
+  code: "111010"
+  who: WE
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Загальна теорія систем."
+- id: M18
+  name: "SUBIT-RELATIONS"
+  code: "111011"
+  who: WE
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Теорія відношень."
+- id: M19
+  name: "SUBIT-COMMUNICATION"
+  code: "111001"
+  who: WE
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Теорія комунікації."
+- id: M20
+  name: "SUBIT-SOCIAL-COGNITION"
+  code: "111000"
+  who: WE
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Колективне пізнання."
+- id: M21
+  name: "SUBIT-LINGUA"
+  code: "111110"
+  who: WE
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Загальна теорія мови SUBIT."
+- id: M22
+  name: "SUBIT-MORPH"
+  code: "111111"
+  who: WE
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Морфологія та структурні трансформації."
+- id: M23
+  name: "SUBIT-METAMORPHOGENESIS"
+  code: "111101"
+  who: WE
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Загальна теорія метаморфогенезу."
+- id: M24
+  name: "SUBIT-ENACTIVISM"
+  code: "111100"
+  who: WE
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Енактивізм."
+- id: M25
+  name: "SUBIT-CATEGORY-THEORY"
+  code: "110110"
+  who: WE
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Теорія категорій."
+- id: M26
+  name: "SUBIT-TOPOLOGY"
+  code: "110111"
+  who: WE
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Топологія SUBIT."
+- id: M27
+  name: "SUBIT-GRAPH-THEORY"
+  code: "110101"
+  who: WE
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Теорія графів."
+- id: M28
+  name: "SUBIT-DYNAMICAL-SYSTEMS"
+  code: "110100"
+  who: WE
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Динамічні системи."
+- id: M29
+  name: "SUBIT-BIO"
+  code: "110010"
+  who: WE
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Теоретична біологія."
+- id: M30
+  name: "SUBIT-LIPIDOME"
+  code: "110011"
+  who: WE
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Ліпідоміка та контекстуальна організація біологічних даних."
+- id: M31
+  name: "SUBIT-NEUROSCIENCE"
+  code: "110001"
+  who: WE
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Нейронауки."
+- id: M32
+  name: "SUBIT-ECOSYSTEMS"
+  code: "110000"
+  who: WE
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Екологічні та еволюційні системи."
+- id: M33
+  name: "SUBIT-CORE"
+  code: "011010"
+  who: YOU
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Канонічне ядро екосистеми."
+- id: M34
+  name: "SUBIT-LANG"
+  code: "011011"
+  who: YOU
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Формальна мова та середовище програмування SUBIT."
+- id: M35
+  name: "SUBIT-DATA"
+  code: "011001"
+  who: YOU
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Універсальна модель даних."
+- id: M36
+  name: "SUBIT-INTERFACE"
+  code: "011000"
+  who: YOU
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Інтерфейсна архітектура."
+- id: M37
+  name: "SUBIT-CPU"
+  code: "011110"
+  who: YOU
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Класична обчислювальна архітектура SUBIT."
+- id: M38
+  name: "SUBIT-RUNTIME"
+  code: "011111"
+  who: YOU
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Середовище виконання."
+- id: M39
+  name: "SUBIT-TOOLS"
+  code: "011101"
+  who: YOU
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Інструментальна система."
+- id: M40
+  name: "SUBIT-AI"
+  code: "011100"
+  who: YOU
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Архітектура штучного інтелекту."
+- id: M41
+  name: "SUBIT-CHESS"
+  code: "010110"
+  who: YOU
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Автономна шахова обчислювальна система."
+- id: M42
+  name: "SUBIT-INK"
+  code: "010111"
+  who: YOU
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Графічна та візуальна система SUBIT."
+- id: M43
+  name: "SUBIT-ATLAS"
+  code: "010101"
+  who: YOU
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Атласна архітектура."
+- id: M44
+  name: "SUBIT-EDUCATION"
+  code: "010100"
+  who: YOU
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Освітня система."
+- id: M45
+  name: "SUBIT-QUANTUM"
+  code: "010010"
+  who: YOU
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Квантова архітектура SUBIT."
+- id: M46
+  name: "SUBIT-QUANTUM-COMPUTING"
+  code: "010011"
+  who: YOU
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Квантові обчислення."
+- id: M47
+  name: "SUBIT-WARP"
+  code: "010001"
+  who: YOU
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Геометрична та фрактальна архітектура."
+- id: M48
+  name: "SUBIT-QPU"
+  code: "010000"
+  who: YOU
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Квантовий процесорний рівень."
+- id: M49
+  name: "SUBIT-CAT"
+  code: "001010"
+  who: THEY
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Категоріальна архітектура SUBIT."
+- id: M50
+  name: "SUBIT-TOPOS"
+  code: "001011"
+  who: THEY
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Топосна архітектура."
+- id: M51
+  name: "SUBIT-VERIFICATION"
+  code: "001001"
+  who: THEY
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Формальна та емпірична верифікація."
+- id: M52
+  name: "SUBIT-INTEROPERABILITY"
+  code: "001000"
+  who: THEY
+  where: EAST
+  registry_status: PROVISIONAL
+  summary: "Міжсистемна сумісність."
+- id: M53
+  name: "SUBIT-COSMOLOGY"
+  code: "001110"
+  who: THEY
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Космологічна програма."
+- id: M54
+  name: "SUBIT-CELESTIAL-HOLOGRAPHY"
+  code: "001111"
+  who: THEY
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "SUBIT-CelestialHolography."
+- id: M55
+  name: "SUBIT-WORLD-MODELS"
+  code: "001101"
+  who: THEY
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Моделювання світу."
+- id: M56
+  name: "SUBIT-UNIVERSAL-SEMANTICS"
+  code: "001100"
+  who: THEY
+  where: SOUTH
+  registry_status: PROVISIONAL
+  summary: "Універсальна семантика."
+- id: M57
+  name: "SUBIT-ENTROPY"
+  code: "000110"
+  who: THEY
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Ентропійні структури."
+- id: M58
+  name: "SUBIT-OPTIMIZATION"
+  code: "000111"
+  who: THEY
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Оптимізаційна архітектура."
+- id: M59
+  name: "SUBIT-COMPLEXITY"
+  code: "000101"
+  who: THEY
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Теорія складності."
+- id: M60
+  name: "SUBIT-EMERGENCE"
+  code: "000100"
+  who: THEY
+  where: WEST
+  registry_status: PROVISIONAL
+  summary: "Емерджентність."
+- id: M61
+  name: "SUBIT-META-ARCHITECTURE"
+  code: "000010"
+  who: THEY
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Архітектура архітектур."
+- id: M62
+  name: "SUBIT-EVOLUTION"
+  code: "000011"
+  who: THEY
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Еволюційна динаміка."
+- id: M63
+  name: "SUBIT-UNIFICATION"
+  code: "000001"
+  who: THEY
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Міждисциплінарна уніфікація."
+- id: M64
+  name: "SUBIT-∞"
+  code: "000000"
+  who: THEY
+  where: NORTH
+  registry_status: PROVISIONAL
+  summary: "Гранична архітектура SUBIT."
