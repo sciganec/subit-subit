@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(ROOT, "spec", "SUBIT_ECOSYSTEM", "registry")
 YAML_PATH = os.path.join(REG, "modules.yaml")
 JSON_PATH = os.path.join(REG, "modules.json")
+CONTRACTS_PATH = os.path.join(REG, "contracts.yaml")
 DOC03 = os.path.join(ROOT, "spec", "SUBIT_ECOSYSTEM", "03_SUBIT_64_DEPENDENCY_GRAPH_&_CONTRACT_REGISTRY_v1.0.md")
 
 WHO_PREFIX = {"THEY": "00", "YOU": "01", "ME": "10", "WE": "11"}
@@ -102,6 +103,29 @@ def main() -> int:
     mismatch = [m["id"] for m in mods if d03.get(m["id"]) != m["name"]]
     print(f"модулів: {len(mods)}, збігів з документом 03: {len(mods) - len(mismatch)}, розбіжностей: {len(mismatch)}")
     print("Q-001: канонічний каталог ще не затверджено (розбіжності з документом 03 очікувані).")
+
+    # Контракти (Q-003, Q-005).
+    known = set(names)
+    _, contracts = load_yaml(CONTRACTS_PATH)
+    if not contracts:
+        fail("contracts.yaml порожній", errors)
+    cids = [c.get("id") for c in contracts]
+    if len(set(cids)) != len(cids):
+        fail("ідентифікатори контрактів не унікальні", errors)
+    unresolved = []
+    for c in contracts:
+        for key in ("id", "title", "provider", "consumers", "record", "invariants"):
+            if not c.get(key):
+                fail(f"{c.get('id', '?')}: відсутнє поле {key}", errors)
+        if c.get("provider") and c["provider"] not in known:
+            unresolved.append(f"{c['id']}: provider {c['provider']}")
+        for consumer in (c.get("consumers") or "").split(","):
+            consumer = consumer.strip()
+            if consumer.startswith("SUBIT-") and consumer not in known:
+                unresolved.append(f"{c['id']}: consumer {consumer}")
+    print(f"контрактів: {len(contracts)}, нерозпізнаних посилань: {len(unresolved)}")
+    for item in unresolved:
+        print(f"WARN Q-003: {item}")
 
     if errors:
         print(f"ПРОВАЛЕНО: {len(errors)} помилок")

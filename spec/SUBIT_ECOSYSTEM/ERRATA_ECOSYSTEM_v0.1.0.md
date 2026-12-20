@@ -1,6 +1,6 @@
 # ERRATA SUBIT-ECOSYSTEM v0.1.0
 
-Документ фіксує розбіжності, знайдені під час побудови машинозчитуваного реєстру (`registry/modules.yaml`; похідний `registry/modules.json` генерується скриптом).
+Документ фіксує розбіжності, знайдені під час побудови машинозчитуваного реєстру (`registry/modules.yaml`, `registry/modules.json`).
 
 ## E-ECO-1. Каталог 64 модулів: документ 01 і документ 03 не збігаються (Q-001)
 
@@ -33,3 +33,10 @@
 
 YAML — основне джерело: `spec/SUBIT_ECOSYSTEM/registry/modules.yaml`.
 JSON — похідний: генерується командою `python3 scripts/validate_ecosystem.py --write-json` у `spec/SUBIT_ECOSYSTEM/registry/modules.json`.
+
+## E-ECO-4. Контракти (Q-003, Q-005)
+
+- `registry/contracts.yaml` містить 9 контрактів із розділу 6 документа 03: `C-CORE-001`…`C-CORE-004`, `C-LANG-001`, `C-DATA-001`, `C-RUNTIME-001`, `C-CPU-001`, `C-VERIFICATION-001`.
+- Скорочені назви споживачів у `C-CORE-004` (`DATA, AI, TOOLS, VERIFICATION`) приведено до повних назв модулів.
+- Нерозпізнане посилання: **`SUBIT-ENGINE`** у споживачах `C-CPU-001`. У документі 03 це модуль M43, але в каталозі документа 01 M43 = `SUBIT-ATLAS`, а `SUBIT-ENGINE` відсутній. Це ще один прояв Q-001.
+- Валідатор перевіряє унікальність ID, наявність полів, а провайдера й споживачів звіряє з назвами модулів; нерозпізнані посилання виводить як попередження.

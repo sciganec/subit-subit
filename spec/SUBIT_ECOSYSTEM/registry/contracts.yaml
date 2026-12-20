@@ -1,0 +1,59 @@
+# SUBIT-ECOSYSTEM: реєстр канонічних контрактів (Q-003, Q-005)
+# Джерело: 03_SUBIT_64_DEPENDENCY_GRAPH_&_CONTRACT_REGISTRY_v1.0.md, розділ 6
+version: 0.1.0
+source: 03_SUBIT_64_DEPENDENCY_GRAPH_&_CONTRACT_REGISTRY_v1.0.md
+contracts:
+- id: C-CORE-001
+  title: "Canonical Entity Contract"
+  provider: SUBIT-CORE
+  consumers: "SUBIT-DATA, SUBIT-RUNTIME, SUBIT-CPU, SUBIT-AI"
+  record: "Entity(entity_id, entity_type, state, context_ref, provenance_ref, revision)"
+  invariants: "entity_id стабільний; entity_type визначений; state типізований; context_ref і provenance_ref не видаляються непомітно; revision змінюється за правилами"
+- id: C-CORE-002
+  title: "Canonical Event Contract"
+  provider: SUBIT-CORE
+  consumers: "SUBIT-DATA, SUBIT-LANG, SUBIT-RUNTIME, SUBIT-CPU, SUBIT-AI"
+  record: "Event(event_id, entity_ref, event_type, payload, context_ref, provenance_ref, timestamp, causality_ref)"
+  invariants: "Event незмінний після фіксації; виправлення створює нову подію; порядок не виводиться лише з локального часу; причинність не тотожна часовій послідовності; повторне отримання не застосовує ефект вдруге"
+- id: C-CORE-003
+  title: "Context Contract"
+  provider: SUBIT-CORE
+  consumers: "усі модулі, що працюють із контекстно залежними даними"
+  record: "Context(context_id, scope, environment, conditions, perspective, temporal_scope)"
+  invariants: "умови значення твердження, стану або події зберігаються; контекст є структурним компонентом інформації"
+- id: C-CORE-004
+  title: "Provenance Contract"
+  provider: SUBIT-CORE
+  consumers: "SUBIT-DATA, SUBIT-AI, SUBIT-TOOLS, SUBIT-VERIFICATION"
+  record: "Provenance(provenance_id, origin, author, source, method, timestamp, evidence_ref)"
+  invariants: "результат моделі не стає твердженням про зовнішній факт без походження та способу отримання"
+- id: C-LANG-001
+  title: "Typed Event Schema Contract"
+  provider: SUBIT-LANG
+  consumers: "SUBIT-RUNTIME, SUBIT-CPU, SUBIT-AI, SUBIT-TOOLS"
+  record: "schema(event_structure, field_types, serialization, versions, validation, migration)"
+  invariants: "мова не змінює значення даних під час перетворення"
+- id: C-DATA-001
+  title: "Event Store Contract"
+  provider: SUBIT-DATA
+  consumers: "SUBIT-RUNTIME, SUBIT-CPU, SUBIT-AI, SUBIT-TOOLS"
+  record: "store(append_only, unique_event_id, replay, integrity, provenance, schema_versions)"
+  invariants: "append-only; унікальність event_id; відтворення послідовності; збереження provenance; сховище не інтерпретує семантику подій"
+- id: C-RUNTIME-001
+  title: "Execution Contract"
+  provider: SUBIT-RUNTIME
+  consumers: "SUBIT-CPU, SUBIT-AI, SUBIT-TOOLS"
+  record: "execution(validation, permissions, transactions, resources, errors, retry, logging, commit)"
+  invariants: "перевірка входу; контроль дозволів; керування транзакціями; обмеження ресурсів; обробка помилок; журналювання; фіксація результатів"
+- id: C-CPU-001
+  title: "Computational Operation Contract"
+  provider: SUBIT-CPU
+  consumers: "SUBIT-CHESS, SUBIT-ENGINE, SUBIT-AI"
+  record: "operations(NOT, AND, OR, XOR, ROTATE, MERGE, SJOIN, SMEET)"
+  invariants: "розрізняти координатний стан SUBIT-64, логіку Belnap/Dunn FOUR, числові значення та стани виконання"
+- id: C-VERIFICATION-001
+  title: "Verification Evidence Contract"
+  provider: SUBIT-VERIFICATION
+  consumers: "усі модулі, що заявляють про перевірені властивості"
+  record: "VerificationResult(verification_id, subject_ref, claim, method, environment, evidence_ref, status, timestamp)"
+  invariants: "статуси NOT_SPECIFIED, SPECIFIED, IMPLEMENTED, TESTED, VERIFIED, FAILED, BLOCKED не є синонімами"
