@@ -1,0 +1,27 @@
+name: c03-assemble
+
+on:
+  push:
+    paths:
+      - '.c03_tmp/**'
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Assemble owner decision register
+        run: |
+          set -euo pipefail
+          cat .c03_tmp/owner_part1.md .c03_tmp/owner_part2.md > decisions/C-03/C03_OWNER_DECISION_REGISTER_v1.0.md
+          rm -rf .c03_tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add decisions/C-03/C03_OWNER_DECISION_REGISTER_v1.0.md .c03_tmp
+          git commit -m "docs(decisions): add C-03 owner decision register"
+          git push origin HEAD:main
