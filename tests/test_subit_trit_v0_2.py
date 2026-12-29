@@ -14,7 +14,6 @@ import unittest
 
 # Cycle indices: T=10, B=11, F=01, N=00.
 LOCAL_BITS = (0b10, 0b11, 0b01, 0b00)
-LOCAL_NAMES = ("T", "B", "F", "N")
 DIRECTIONS = (-1, 0, 1)  # −, 0, + as cycle displacements modulo 4
 STATES = tuple(product(range(4), repeat=3))
 VECTORS = tuple(product(DIRECTIONS, repeat=3))
@@ -55,7 +54,13 @@ class TestSubitTritV020(unittest.TestCase):
             self.assertEqual(step_local(step_local(q, 1), 1), (q + 2) % 4)
             self.assertEqual(step_local(step_local(q, -1), -1), (q + 2) % 4)
             self.assertEqual(step_local(q, 0), q)
-            self.assertEqual(q, (q + 4) % 4)
+            forward = q
+            backward = q
+            for _ in range(4):
+                forward = step_local(forward, 1)
+                backward = step_local(backward, -1)
+            self.assertEqual(forward, q)
+            self.assertEqual(backward, q)
 
     def test_cardinalities(self):
         self.assertEqual(len(STATES), 64)
