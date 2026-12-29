@@ -3,7 +3,7 @@
 
 **Project:** SUBIT  
 **Module:** `spec/subit_trit/`  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Status:** DRAFT · MATHEMATICAL FOUNDATION  
 **Date:** 29 December 2026  
 **Base:** SUBIT-64 / SUBIT v0.1  
@@ -155,6 +155,14 @@ Represent the primitive operators by cycle displacements in `Z₄`:
 − ↦ −1 ≡ 3 (mod 4)
 ```
 
+Let operator composition mean sequential application, with the rightmost operator applied first. Identify each operator with its displacement in `Z₄`:
+
+```text
++ ↦ 1
+0 ↦ 0
+− ↦ 3
+```
+
 The local transition operators satisfy:
 
 **Identity**
@@ -168,12 +176,20 @@ The local transition operators satisfy:
 δ₂(δ₂(q,−),+) = q
 ```
 
-**Order**
+**Order and composition**
 ```text
++ ∘ + = h
+− ∘ − = h
++ ∘ − = 0
+− ∘ + = 0
+
+(+ )³ = −
+(− )³ = +
 (+ )⁴ = 0
 (− )⁴ = 0
-(+ )² = (− )² = h
 ```
+
+Here `0` on the right-hand side denotes the identity operator (zero displacement), not the Belnap state `N`.
 
 Here `h` is the derived half-turn operator:
 
@@ -258,35 +274,75 @@ For every source state, the 27 primitive direction vectors produce 27 distinct d
 
 The value 1728 counts source-state/operator pairs. It is not the cardinality of the static SUBIT state space, which remains 64.
 
-## 7. Global geometry
+## 7. Global geometry and transition modes
 
-Each local coordinate is a cycle graph `C₄`. The global static transition graph is their Cartesian product:
+Each local coordinate is a cycle graph `C₄`. Because v0.1 permits simultaneous updates of WHO, WHERE, and WHEN, two distinct global transition structures must be distinguished.
+
+### 7.1. Asynchronous / single-coordinate adjacency
+
+In an asynchronous step, exactly one coordinate changes and the other two remain fixed. The resulting graph is the Cartesian product:
 
 ```text
 C₄ □ C₄ □ C₄
 ```
 
-Equivalently, its vertex set is the 64 canonical SUBIT states, with primitive edges connecting states that differ by one adjacent step in exactly one local cycle coordinate.
+Each vertex has six neighbors: two adjacent states in each of the three coordinates. This is the three-dimensional discrete torus graph.
 
-This graph is the three-dimensional discrete torus graph (the Cartesian product of three four-cycles). It is not the six-dimensional Boolean hypercube `Q₆` as a transition graph, even though both have 64 vertices: their edge structures differ.
+The shortest-path distance for this mode is the sum of the three local cyclic distances.
 
-A global direction vector may move one, two, or three coordinates simultaneously. Its number of nonzero components is the number of coordinates advanced by one cycle step in that simultaneous update. This is not always equal to the shortest-path distance between source and destination, because two or more steps in one coordinate can wrap around or reach the opposite cycle vertex.
+### 7.2. Synchronous / simultaneous adjacency
 
-For local cycle indices i and j, define cyclic distance:
+In a synchronous step, each coordinate independently selects one of `−`, `0`, or `+`. One, two, or all three coordinates may therefore change in the same update.
+
+The one-step relation, excluding the identity transition, is the strong product:
+
+```text
+C₄ ⊠ C₄ ⊠ C₄
+```
+
+Two distinct global states are adjacent in this graph exactly when, in every coordinate, their local states are either equal or adjacent on `C₄`. At least one coordinate must change.
+
+Each state has:
+
+```text
+3³ − 1 = 26
+```
+
+non-identity synchronous neighbors. Including the identity action, there are 27 primitive global outcomes per source state.
+
+The strong-product graph contains the Cartesian-product graph as a subgraph. The additional edges represent simultaneous changes in two or three coordinates.
+
+### 7.3. Local and global metrics
+
+For local cycle indices i and j, define:
 
 ```text
 dC4(i,j) = min(|i−j|, 4−|i−j|)
 ```
 
-The natural shortest-path distance on the global product graph is:
+For global states S and S', define the asynchronous (Cartesian) distance:
 
 ```text
-dG(S,S') = dC4(WHO,WHO')
-         + dC4(WHERE,WHERE')
-         + dC4(WHEN,WHEN')
+d_async(S,S') = dC4(WHO,WHO')
+              + dC4(WHERE,WHERE')
+              + dC4(WHEN,WHEN')
 ```
 
-This metric is distinct from the six-bit Hamming distance. The two metrics must not be conflated.
+Define the synchronous (strong-product) distance:
+
+```text
+d_sync(S,S') = max(
+  dC4(WHO,WHO'),
+  dC4(WHERE,WHERE'),
+  dC4(WHEN,WHEN')
+)
+```
+
+The sum metric counts the minimum number of single-coordinate updates. The maximum metric counts the minimum number of simultaneous update rounds when each coordinate may advance by at most one local cycle edge per round.
+
+Both metrics are distinct from the six-bit Hamming distance. They answer different questions and must not be conflated.
+
+The global state set remains the same 64 vertices in both modes. Only the permitted one-step adjacency relation and its induced path metric differ.
 
 ## 8. Relationship to Belnap-Dunn four-valued logic
 
@@ -380,23 +436,56 @@ The example demonstrates a simultaneous global update using three independent lo
 
 ## 10. Trajectories and repeated transitions
 
-A trajectory is an ordered sequence of states generated by a sequence of global operators:
+A trajectory is an ordered sequence of states generated by a sequence of global direction vectors:
 
 ```text
 S₀ --d₀--> S₁ --d₁--> S₂ --> ... --> Sₙ
 ```
 
-The primitive direction alphabet is `D³`. A sequence of primitive operators may generate composite displacements that are not themselves primitive members of `D³`.
-
-For each local coordinate, repeated transitions are calculated modulo four. Consequently, the full group generated by the three local cycles is:
+For each local coordinate, a direction is interpreted as a displacement in `Z₄`:
 
 ```text
-Z₄ × Z₄ × Z₄
+− = 3 mod 4
+0 = 0 mod 4
++ = 1 mod 4
 ```
 
-This group contains 64 composite global displacements. The primitive direction set contains 27 of them: each coordinate is restricted to `−1`, `0`, or `+1`; the displacement `2` in any coordinate is composite, not primitive.
+For a global state, the complete displacement group is:
 
-Trajectory analysis, orbit classification, temporal semantics, and coupling between coordinates are outside the normative scope of v0.1.
+```text
+G = Z₄ × Z₄ × Z₄
+|G| = 64
+```
+
+The primitive global direction set is the subset:
+
+```text
+P = {−1, 0, +1}³ ⊂ Z₄³
+|P| = 27
+```
+
+The primitive set excludes a local displacement of two steps (the half-turn) in any coordinate. Such displacements are nevertheless reachable by composition of primitive transitions.
+
+For a trajectory with global operators d₀, ..., dₙ₋₁, its net displacement is their componentwise sum modulo four:
+
+```text
+Dnet = d₀ + d₁ + ... + dₙ₋₁  (mod 4)
+Sₙ = S₀ + Dnet  (cycle coordinates)
+```
+
+This yields path independence of the final state with respect to the order of operators when only the net displacement is considered, because the displacement group is abelian. The intermediate trajectory, however, remains order-sensitive as a sequence of visited states and may carry additional semantics.
+
+### 10.1. Reachability and minimum path length
+
+Every state is reachable from every other state because the primitive operators generate all of `Z₄³`.
+
+Under asynchronous updates, the minimum number of steps is `d_async` from Section 7.3.
+
+Under synchronous updates, the minimum number of rounds is `d_sync` from Section 7.3.
+
+The two values may differ. For example, if all three coordinates require one adjacent move, the asynchronous distance is 3 while the synchronous distance is 1.
+
+Trajectory analysis beyond these algebraic properties—including orbit classification under constrained operator policies, temporal semantics, and coordinate coupling—is outside the normative scope of v0.1.
 
 ## 11. Relationship to SUBIT-ALT and SUBIT-∞
 
@@ -456,10 +545,11 @@ An implementation is not considered verified until the following tests pass:
 - **V05 — Half-turn:** two successive `+` or two successive `−` steps produce the same opposite state.
 - **V06 — Global cardinality:** exactly 1728 source-state/primitive-operator pairs exist.
 - **V07 — Coordinate independence:** an operator on one coordinate does not alter the other two.
-- **V08 — Product geometry:** primitive single-coordinate edges match the graph `C₄ □ C₄ □ C₄`.
-- **V09 — Metric distinction:** cyclic product distance is tested separately from six-bit Hamming distance.
-- **V10 — Belnap separation:** transition operators are not implemented as Belnap logical connectives.
-- **V11 — Encoding round-trip:** serialization and deserialization preserve state and direction exactly.
+- **V08 — Asynchronous geometry:** single-coordinate edges match `C₄ □ C₄ □ C₄` and each vertex has degree 6.
+- **V09 — Synchronous geometry:** simultaneous non-identity transitions match `C₄ ⊠ C₄ ⊠ C₄` and each vertex has degree 26.
+- **V10 — Metric distinction:** asynchronous distance equals the sum of local cyclic distances; synchronous distance equals their maximum; both are tested separately from six-bit Hamming distance.
+- **V11 — Belnap separation:** transition operators are not implemented as Belnap logical connectives.
+- **V12 — Encoding round-trip:** serialization and deserialization preserve state and direction exactly.
 
 No verification status is claimed until executable tests have actually been run.
 
@@ -477,10 +567,10 @@ These are research questions, not established properties of v0.1.
 
 ## 15. Versioning and compatibility
 
-Initial release:
+Clarification release (no change to the canonical state encoding or chosen local cycle):
 
 ```text
-SUBIT-TRIT v0.1.0
+SUBIT-TRIT v0.1.1
 STATUS: DRAFT
 MATHEMATICAL FOUNDATION
 NOT FORMALLY VERIFIED
@@ -513,4 +603,4 @@ SUBIT-TRIT v0.1 introduces an oriented cyclic transition structure over the exis
 
 ---
 
-**END OF SUBIT-TRIT v0.1.0 — DRAFT**
+**END OF SUBIT-TRIT v0.1.1 — DRAFT**
